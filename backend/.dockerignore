@@ -1,0 +1,7 @@
+node_modules
+dist
+build
+.tmp
+.strapi
+.env
+npm-debug.log*
