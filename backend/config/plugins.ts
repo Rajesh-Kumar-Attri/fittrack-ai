@@ -26,12 +26,18 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
   const cloudinarySecret = env('CLOUDINARY_SECRET', '');
   const useCloudinary = Boolean(cloudinaryName && cloudinaryKey && cloudinarySecret);
 
+  const isProduction = process.env.NODE_ENV === 'production';
+
   return {
     'users-permissions': {
       config: {
         jwtManagement: 'refresh',
         sessions: {
           httpOnly: true,
+          cookie: {
+            sameSite: isProduction ? 'none' : 'lax',
+            secure: isProduction,
+          },
         },
       },
     },
