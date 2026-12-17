@@ -1,0 +1,66 @@
+{
+  "kind": "collectionType",
+  "collectionName": "fitness_goals",
+  "info": {
+    "singularName": "fitness-goal",
+    "pluralName": "fitness-goals",
+    "displayName": "Fitness Goal",
+    "description": "User fitness targets including daily calorie, macro, and workout frequency goals"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "goalType": {
+      "type": "enumeration",
+      "enum": ["lose_weight", "maintain_weight", "gain_muscle"],
+      "required": true,
+      "default": "maintain_weight"
+    },
+    "startWeightKg": {
+      "type": "decimal",
+      "required": true
+    },
+    "targetWeightKg": {
+      "type": "decimal",
+      "required": true
+    },
+    "dailyCalorieTarget": {
+      "type": "integer",
+      "required": true,
+      "min": 1000,
+      "max": 8000
+    },
+    "proteinTargetG": {
+      "type": "integer",
+      "default": 140
+    },
+    "carbsTargetG": {
+      "type": "integer",
+      "default": 220
+    },
+    "fatTargetG": {
+      "type": "integer",
+      "default": 65
+    },
+    "weeklyWorkoutTarget": {
+      "type": "integer",
+      "default": 4,
+      "min": 1,
+      "max": 14
+    },
+    "targetDate": {
+      "type": "date"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

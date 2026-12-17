@@ -1,0 +1,67 @@
+{
+  "kind": "collectionType",
+  "collectionName": "activity_logs",
+  "info": {
+    "singularName": "activity-log",
+    "pluralName": "activity-logs",
+    "displayName": "Activity Log",
+    "description": "Physical activities, workout duration, intensity, and calories burned"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "activityType": {
+      "type": "enumeration",
+      "enum": [
+        "Walking",
+        "Running",
+        "Cycling",
+        "Gym Workout",
+        "Weight Training",
+        "Swimming",
+        "Yoga",
+        "Sports",
+        "HIIT",
+        "Other"
+      ],
+      "required": true,
+      "default": "Walking"
+    },
+    "durationMinutes": {
+      "type": "integer",
+      "required": true,
+      "min": 1,
+      "max": 1440
+    },
+    "intensity": {
+      "type": "enumeration",
+      "enum": ["low", "moderate", "high"],
+      "required": true,
+      "default": "moderate"
+    },
+    "caloriesBurned": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "max": 10000
+    },
+    "isEstimated": {
+      "type": "boolean",
+      "default": true
+    },
+    "notes": {
+      "type": "text"
+    },
+    "loggedAt": {
+      "type": "datetime",
+      "required": true
+    }
+  }
+}

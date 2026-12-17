@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "weight_histories",
+  "info": {
+    "singularName": "weight-history",
+    "pluralName": "weight-histories",
+    "displayName": "Weight History",
+    "description": "Historical weight measurements for progress analytics"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "weightKg": {
+      "type": "decimal",
+      "required": true,
+      "min": 25,
+      "max": 350
+    },
+    "recordedAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 250
+    }
+  }
+}

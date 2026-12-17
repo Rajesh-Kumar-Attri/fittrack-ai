@@ -1,0 +1,88 @@
+{
+  "kind": "collectionType",
+  "collectionName": "food_logs",
+  "info": {
+    "singularName": "food-log",
+    "pluralName": "food-logs",
+    "displayName": "Food Log",
+    "description": "User meal and nutritional logs from manual input or AI food scanner"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "foodName": {
+      "type": "string",
+      "required": true,
+      "minLength": 1,
+      "maxLength": 180
+    },
+    "servingSize": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "calories": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "max": 10000
+    },
+    "protein": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "max": 1000
+    },
+    "carbs": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "max": 1500
+    },
+    "fat": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "max": 1000
+    },
+    "fiber": {
+      "type": "decimal",
+      "default": 0,
+      "min": 0
+    },
+    "mealCategory": {
+      "type": "enumeration",
+      "enum": ["Breakfast", "Lunch", "Dinner", "Snacks"],
+      "required": true,
+      "default": "Lunch"
+    },
+    "loggedAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "source": {
+      "type": "enumeration",
+      "enum": ["manual", "ai_scanner"],
+      "default": "manual"
+    },
+    "aiConfidence": {
+      "type": "string"
+    },
+    "aiNotes": {
+      "type": "text"
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "detectedItems": {
+      "type": "json"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_profiles",
+  "info": {
+    "singularName": "user-profile",
+    "pluralName": "user-profiles",
+    "displayName": "User Profile",
+    "description": "Personal biometric data, onboarding status, and calculated nutrition targets"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "fullName": {
+      "type": "string",
+      "required": true,
+      "minLength": 2,
+      "maxLength": 100
+    },
+    "age": {
+      "type": "integer",
+      "required": true,
+      "min": 13,
+      "max": 120
+    },
+    "gender": {
+      "type": "enumeration",
+      "enum": ["male", "female", "other", "prefer_not_to_say"],
+      "default": "prefer_not_to_say"
+    },
+    "heightCm": {
+      "type": "decimal",
+      "required": true,
+      "min": 80,
+      "max": 260
+    },
+    "weightKg": {
+      "type": "decimal",
+      "required": true,
+      "min": 25,
+      "max": 350
+    },
+    "targetWeightKg": {
+      "type": "decimal",
+      "required": true,
+      "min": 25,
+      "max": 350
+    },
+    "fitnessGoal": {
+      "type": "enumeration",
+      "enum": ["lose_weight", "maintain_weight", "gain_muscle"],
+      "required": true,
+      "default": "maintain_weight"
+    },
+    "activityLevel": {
+      "type": "enumeration",
+      "enum": ["sedentary", "lightly_active", "moderately_active", "very_active", "athlete"],
+      "required": true,
+      "default": "moderately_active"
+    },
+    "dailyCalorieTarget": {
+      "type": "integer",
+      "required": true,
+      "min": 1000,
+      "max": 8000
+    },
+    "proteinTargetG": {
+      "type": "integer",
+      "default": 140
+    },
+    "carbsTargetG": {
+      "type": "integer",
+      "default": 220
+    },
+    "fatTargetG": {
+      "type": "integer",
+      "default": 65
+    },
+    "onboardingCompleted": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}
