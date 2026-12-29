@@ -79,9 +79,9 @@ export default defineApp({
     try {
       await ensureRolePermissions(strapi, 'authenticated', AUTHENTICATED_ACTIONS);
       await ensureRolePermissions(strapi, 'public', PUBLIC_ACTIONS);
-      strapi.log.info('FitTrack AI: Users-Permissions role policies verified.');
+      strapi.log.info('ZenithAI: Users-Permissions role policies verified.');
     } catch (err) {
-      strapi.log.error('FitTrack AI bootstrap permission sync failed:', err);
+      strapi.log.error('ZenithAI bootstrap permission sync failed:', err);
     }
   },
 });

@@ -17,7 +17,7 @@ export function BrandLogo({
       {!compact && (
         <div className="flex items-baseline gap-1">
           <span className="font-display text-lg font-bold tracking-tight text-[#F5F7FA]">
-            FitTrack
+            Zenith
           </span>
           <span className="rounded-md bg-[#B8FF2E]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-[#B8FF2E]">
             AI

@@ -1,4 +1,4 @@
-# FitTrack AI — Production Deployment Guide
+# ZenithAI — Production Deployment Guide
 
 ## Architecture Overview
 

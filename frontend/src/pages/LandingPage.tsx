@@ -112,7 +112,7 @@ export function LandingPage() {
             </h1>
 
             <p className="max-w-xl text-base text-zinc-400 sm:text-lg leading-relaxed">
-              FitTrack AI combines structured AI meal scanning, biometric calorie budgeting, and
+              ZenithAI combines structured AI meal scanning, biometric calorie budgeting, and
               MET-calibrated activity analytics in a distraction-free SaaS workspace.
             </p>
 
@@ -277,7 +277,7 @@ export function LandingPage() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-zinc-500 sm:flex-row sm:px-6 lg:px-8">
           <BrandLogo to="/" />
           <p>
-            FitTrack AI &bull; Full-Stack React, Strapi, PostgreSQL &amp; Google Gemini Vision
+            ZenithAI &bull; Full-Stack React, Strapi, PostgreSQL &amp; Google Gemini Vision
           </p>
         </div>
       </footer>

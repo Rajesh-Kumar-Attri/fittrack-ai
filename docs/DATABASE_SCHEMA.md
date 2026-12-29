@@ -1,6 +1,6 @@
-# FitTrack AI — Database Schema & Relationships
+# ZenithAI — Database Schema & Relationships
 
-FitTrack AI uses Strapi v5 content-types backed by PostgreSQL in production (`DATABASE_CLIENT=postgres`) and SQLite (`better-sqlite3`) for zero-config local development.
+ZenithAI uses Strapi v5 content-types backed by PostgreSQL in production (`DATABASE_CLIENT=postgres`) and SQLite (`better-sqlite3`) for zero-config local development.
 
 ## Entity Relationship Diagram
 

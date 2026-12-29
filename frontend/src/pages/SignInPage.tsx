@@ -32,7 +32,7 @@ export function SignInPage() {
     setSubmitting(true);
     try {
       await login(identifier.trim(), password);
-      toast({ title: 'Welcome back', description: 'Signed in to FitTrack AI.', variant: 'success' });
+      toast({ title: 'Welcome back', description: 'Signed in to ZenithAI.', variant: 'success' });
       const redirectTo = (location.state as { from?: string } | null)?.from || '/dashboard';
       navigate(redirectTo, { replace: true });
     } catch (err) {

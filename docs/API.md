@@ -1,4 +1,4 @@
-# FitTrack AI — REST API Documentation
+# ZenithAI — REST API Documentation
 
 Base URL (Local): `http://localhost:1337/api`
 

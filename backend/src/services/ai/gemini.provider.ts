@@ -148,7 +148,7 @@ export class GeminiNutritionProvider implements INutritionAIProvider {
     const model = this.getModelName();
 
     const promptLines = [
-      'You are a careful nutrition analysis assistant for FitTrack AI.',
+      'You are a careful nutrition analysis assistant for ZenithAI.',
       'Analyze the provided image and estimate the nutritional breakdown of all visible food and drink items.',
       'If the image does NOT depict food or is completely unreadable/blurry, set isFoodImage=false (or confidenceLevel="low" if partially food), keep totals at 0 if not food, and explain clearly in uncertaintyNotes.',
       'For multi-item meals, list each distinct component in detectedItems and ensure totalCalories, proteinGrams, carbsGrams, and fatGrams accurately reflect the sum.',

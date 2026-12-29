@@ -1,6 +1,6 @@
-# FitTrack AI — Full-Stack AI Fitness & Nutrition Platform
+# ZenithAI — An AI Fitness & Nutrition Platform
 
-FitTrack AI is a production-structured full-stack SaaS application built with **React, Vite, Tailwind CSS, Strapi v5, PostgreSQL, and Google Gemini Vision**. It combines biometric calorie budgeting, manual and AI-assisted meal tracking, MET-calibrated workout logging, and live database-driven analytics.
+ZenithAI is a production-structured full-stack SaaS application built with **React, Vite, Tailwind CSS, Strapi v5, PostgreSQL, and Google Gemini Vision**. It combines biometric calorie budgeting, manual and AI-assisted meal tracking, MET-calibrated workout logging, and live database-driven analytics.
 
 ---
 
@@ -74,7 +74,7 @@ npm install
 npm run build
 npm run develop
 ```
-Strapi starts on `http://localhost:1337`. On first startup, `src/index.ts` automatically configures all `authenticated` and `public` role permissions for FitTrack AI endpoints.
+Strapi starts on `http://localhost:1337`. On first startup, `src/index.ts` automatically configures all `authenticated` and `public` role permissions for ZenithAI endpoints.
 
 ### 2. Configure & Start Frontend (React + Vite)
 ```bash

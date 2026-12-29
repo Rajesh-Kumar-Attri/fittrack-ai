@@ -73,7 +73,7 @@ export function SignUpPage() {
         <div className="flex flex-col items-center text-center">
           <BrandLogo to="/" />
           <h1 className="mt-6 font-display text-2xl font-bold text-[#F5F7FA]">
-            Create your FitTrack AI account
+            Create your ZenithAI account
           </h1>
           <p className="mt-1.5 text-sm text-zinc-400">
             Start tracking calories, macros, workouts, and AI meal scans.
