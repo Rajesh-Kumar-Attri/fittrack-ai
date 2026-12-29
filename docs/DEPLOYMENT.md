@@ -45,7 +45,7 @@ Create a PostgreSQL database and copy the connection string (`DATABASE_URL`).
    - `APP_KEYS`, `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`, `TRANSFER_TOKEN_SALT`, `JWT_SECRET`, `ENCRYPTION_KEY` (generate unique random base64 strings)
    - `CORS_ORIGINS=https://your-frontend-domain.vercel.app`
    - `GEMINI_API_KEY=<your-google-ai-studio-key>`
-   - `GEMINI_MODEL=gemini-2.5-flash`
+   - `GEMINI_MODEL=gemini-3.5-flash-lite`
    - `CLOUDINARY_NAME`, `CLOUDINARY_KEY`, `CLOUDINARY_SECRET` (recommended for persistent image uploads on ephemeral containers)
 
 ### 3. Deploy React Frontend (Vercel or Netlify)

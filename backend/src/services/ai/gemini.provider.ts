@@ -123,7 +123,11 @@ export class GeminiNutritionProvider implements INutritionAIProvider {
   }
 
   public getModelName(): string {
-    return (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
+    const configured = (process.env.GEMINI_MODEL || '').trim();
+    if (!configured || configured === 'gemini-2.5-flash' || configured === 'models/gemini-2.5-flash') {
+      return 'gemini-3.5-flash-lite';
+    }
+    return configured;
   }
 
   public isConfigured(): boolean {
@@ -156,6 +160,14 @@ export class GeminiNutritionProvider implements INutritionAIProvider {
     }
 
     try {
+      const config: Record<string, unknown> = {
+        responseMimeType: 'application/json',
+        responseSchema: nutritionResponseSchema,
+      };
+      if (!model.startsWith('gemini-3')) {
+        config.temperature = 0.15;
+      }
+
       const response = await ai.models.generateContent({
         model,
         contents: [
@@ -167,11 +179,7 @@ export class GeminiNutritionProvider implements INutritionAIProvider {
           },
           promptLines.join('\n'),
         ],
-        config: {
-          responseMimeType: 'application/json',
-          responseSchema: nutritionResponseSchema,
-          temperature: 0.15,
-        },
+        config,
       });
 
       if (!response.text) {
@@ -220,6 +228,12 @@ export class GeminiNutritionProvider implements INutritionAIProvider {
       }
 
       const err = error as { status?: number; message?: string };
+      console.error('[GeminiNutritionProvider] Analysis error:', {
+        model,
+        status: err?.status,
+        message: err?.message,
+      });
+
       if (err?.status === 429) {
         throw new AIProviderError(
           'AI_RATE_LIMITED',
@@ -232,6 +246,13 @@ export class GeminiNutritionProvider implements INutritionAIProvider {
           'AI_AUTH_FAILED',
           502,
           'Gemini API authentication failed. Please verify the server GEMINI_API_KEY configuration.'
+        );
+      }
+      if (err?.status === 404) {
+        throw new AIProviderError(
+          'AI_MODEL_NOT_FOUND',
+          502,
+          `Configured Gemini model "${model}" is unavailable. Set GEMINI_MODEL=gemini-3.5-flash-lite on the server.`
         );
       }
 

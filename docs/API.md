@@ -87,7 +87,7 @@ Returns server AI readiness without exposing secrets:
 {
   "data": {
     "provider": "gemini",
-    "model": "gemini-2.5-flash",
+    "model": "gemini-3.5-flash-lite",
     "configured": true,
     "maxFileSizeBytes": 5242880,
     "allowedMimeTypes": ["image/jpeg", "image/jpg", "image/png", "image/webp", "image/heic", "image/heif"]
@@ -123,7 +123,7 @@ Analyzes an uploaded food image server-side using Google Gemini structured JSON 
     "uncertaintyNotes": "Dressing quantity and cooking oil are estimated visually.",
     "disclaimer": "AI-generated nutritional values are approximate visual estimates and not medical or clinical dietary advice. Please review and adjust before saving.",
     "provider": "gemini",
-    "model": "gemini-2.5-flash",
+    "model": "gemini-3.5-flash-lite",
     "imageUrl": "/uploads/food_scan_123.jpg",
     "requiresConfirmation": true
   }
